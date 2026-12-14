@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #05050A;
+    color: #FFFFFF;
+    margin: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes char-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes sun-sway {
+  0%, 100% {
+    opacity: 0.28;
+    transform: skewX(-18deg) translateX(0);
+  }
+  50% {
+    opacity: 0.42;
+    transform: skewX(-16deg) translateX(1.5%);
+  }
+}
+
+.animate-in {
+  animation: fade-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-char-enter {
+  animation: char-enter 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
+
+.animate-sun-sway {
+  animation: sun-sway 6s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
